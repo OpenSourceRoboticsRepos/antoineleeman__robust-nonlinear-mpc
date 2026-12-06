@@ -116,7 +116,8 @@ Outputs: /data/ecervera/replication_scratch/antoineleeman__robust-nonlinear-mpc/
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/ICRA/2026/repos/antoineleeman__robust-nonlinear-mpc
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/antoineleeman__robust-nonlinear-mpc.git
+cd antoineleeman__robust-nonlinear-mpc
 docker build --progress=plain -t osrr/antoineleeman__robust-nonlinear-mpc:demo .
 docker run --rm --name osrr_rnmpc --cpus=3 -v $PWD/results_docker:/work/results \
   osrr/antoineleeman__robust-nonlinear-mpc:demo                    # about 25 min with sweep
