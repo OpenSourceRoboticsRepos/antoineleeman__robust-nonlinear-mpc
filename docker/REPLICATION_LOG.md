@@ -10,7 +10,7 @@ ros: none
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, .dockerignore, docker/run_demo.sh, docker/analyze_results.py
 base_image: python:3.11-slim-bookworm
-gpu_required: no
+gpu_required: "no"
 data: synthetic
 demo: pytest (73 + 6 compiled-solver gates) then the paper's closed-loop experiments (pendulum, quadrotor, rocket, rocket robust-vs-soft) at N=15 with the OSQP C-codegen solver (+ N=30/40 timing sweep), headless plots, tube-containment / constraint / timing / cost summary
 run_command: docker build --progress=plain -t osrr/antoineleeman__robust-nonlinear-mpc:demo . && docker run --rm --name osrr_rnmpc --cpus=3 -v $PWD/results_docker:/work/results osrr/antoineleeman__robust-nonlinear-mpc:demo
@@ -20,7 +20,7 @@ fixes: none needed in upstream code; Dockerfile adds build-essential+cmake+git f
 image_size: 1.53 GB
 build_minutes: 10
 work_minutes: 80
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
