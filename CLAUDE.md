@@ -52,3 +52,10 @@ Outputs go to `results/<name>/` (npz + png). Use `MPLBACKEND=Agg` headless.
   tube-containment / constraint / timing / cost summary and `[demo] RESULT: PASS|FAIL`.
   `-e DEMO_SMOKE=1` for a quick N=3 check; `-e DEMO_TESTS=0`, `-e DEMO_SWEEP=0` to skip parts.
 - Only open solvers: OSQP, IPOPT (MUMPS, bundled with casadi), Clarabel.
+
+<!-- osrr-prebuilt-image -->
+- Prebuilt image (instead of building): the fork's GitHub Actions workflow (`.github/workflows/osrr-docker.yml`)
+  builds this Dockerfile on every push to `osrr-replication` and publishes it as a public package (linux/amd64):
+  `docker pull ghcr.io/opensourceroboticsrepos/antoineleeman__robust-nonlinear-mpc:demo`
+  `docker tag ghcr.io/opensourceroboticsrepos/antoineleeman__robust-nonlinear-mpc:demo osrr/antoineleeman__robust-nonlinear-mpc:demo`
+  then use the same `docker run` command as above. The demo itself still runs locally (data/GPU as noted above).
